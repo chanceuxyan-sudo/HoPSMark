@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HoPSMark: Host-Preserving Subspace Modulation for Speech Watermarking Across Neural Codecs</title>
-  <meta name="description" content="Project page and audio demonstrations for HoPSMark, a blind post-hoc speech watermarking framework combining low-rank latent subspace modulation with paired differential spectral embedding.">
+  <meta name="description" content="Audio demonstrations and spectrogram visualizations for HoPSMark across 12 neural codecs, conventional codecs, signal processing attacks, and cascaded channels.">
   <meta name="theme-color" content="#153e5c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,11 +21,9 @@
         HoPSMark
       </a>
       <div class="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#method">Method</a>
-        <a href="#demos">Audio Demos</a>
-        <a href="#results">Results</a>
-        <a href="#mechanism">Mechanism</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#audio-demo">Audio Demo</a>
         <a href="#citation">Citation</a>
       </div>
     </div>
@@ -33,123 +31,67 @@
 
   <!-- Hero Banner -->
   <header id="top" class="hero">
-    <!-- Custom HoPSMark SVG Acoustic Subspace Motif -->
-    <svg class="hero-motif" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class="hero-motif" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <pattern id="orthoGrid" width="48" height="48" patternUnits="userSpaceOnUse">
           <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#9ecae1" stroke-width="0.6" stroke-opacity="0.35" />
         </pattern>
       </defs>
-      <rect width="1200" height="360" fill="url(#orthoGrid)" />
-      <path d="M0,210 C120,165 200,255 320,195 C430,140 520,250 640,185 C760,120 870,245 990,180 C1080,132 1140,195 1200,175"
-            fill="none" stroke="#7dd3c0" stroke-width="2.2" stroke-opacity="0.7" />
-      <path d="M0,228 C140,260 240,155 360,218 C480,275 590,155 720,212 C850,268 960,158 1090,210 C1140,230 1175,212 1200,205"
-            fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 6" stroke-opacity="0.65" />
-      <ellipse cx="980" cy="120" rx="140" ry="52" transform="rotate(-14 980 120)"
-               fill="none" stroke="#fde68a" stroke-width="1.3" stroke-opacity="0.45" />
-      <ellipse cx="210" cy="110" rx="120" ry="42" transform="rotate(11 210 110)"
-               fill="none" stroke="#99f6e4" stroke-width="1.2" stroke-opacity="0.4" />
+      <rect width="1200" height="320" fill="url(#orthoGrid)" />
+      <path d="M0,185 C130,140 210,230 340,170 C460,115 560,225 690,160 C820,100 920,220 1050,158 C1120,126 1165,172 1200,155"
+            fill="none" stroke="#7dd3c0" stroke-width="2.1" stroke-opacity="0.7" />
+      <path d="M0,202 C145,236 250,132 380,192 C505,248 615,132 745,188 C875,240 985,136 1110,185 C1155,204 1180,188 1200,180"
+            fill="none" stroke="#93c5fd" stroke-width="1.35" stroke-dasharray="6 6" stroke-opacity="0.62" />
+      <ellipse cx="995" cy="105" rx="135" ry="48" transform="rotate(-14 995 105)"
+               fill="none" stroke="#fde68a" stroke-width="1.25" stroke-opacity="0.42" />
+      <ellipse cx="200" cy="95" rx="115" ry="38" transform="rotate(11 200 95)"
+               fill="none" stroke="#99f6e4" stroke-width="1.15" stroke-opacity="0.38" />
     </svg>
 
     <div class="hero-inner">
-      <div class="hero-eyebrow">Post-Hoc Speech Watermarking · Audio &amp; Results Showcase</div>
+      <div class="hero-eyebrow">Post-Hoc Speech Watermarking · Audio &amp; Spectrogram Demo</div>
       <h1>HoPSMark: Host-preserving subspace modulation for speech watermarking across neural codecs</h1>
       <p class="hero-subtitle">
-        Separating watermark construction in a jointly learned low-rank codec latent subspace from paired differential spectral embedding in the original speech.
+        Separating low-rank latent subspace modulation from paired differential spectral embedding in the original speech.
       </p>
       <!-- AUTHORS_CONFIG: Update author names and affiliations for camera-ready or keep anonymized for review -->
       <div class="hero-meta">
         Manuscript Companion Page · Speech Communication
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#demos">Listen to Audio Demos</a>
-        <a class="btn btn-ghost" href="#method">Architecture</a>
-        <a class="btn btn-ghost" href="#results">12-Codec Results</a>
-        <a class="btn btn-ghost" href="#mechanism">Mechanism Analysis</a>
-        <a class="btn btn-ghost" href="#citation">BibTeX</a>
+        <a class="btn btn-primary" href="#audio-demo">Listen to Table 1 Audio Demos</a>
+        <a class="btn btn-ghost" href="#abstract">Abstract</a>
+        <a class="btn btn-ghost" href="#architecture">Architecture</a>
+        <a class="btn btn-ghost" href="#citation">Citation</a>
       </div>
     </div>
   </header>
 
-  <!-- Headline KPI Strip -->
-  <section class="kpi-wrap" aria-label="Headline experimental results">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-value">86.9%</div>
-        <div class="kpi-label">16-Bit Eval-6 Unseen FMA</div>
-        <div class="kpi-detail">Best 16-bit baseline reaches 30.8%. At 10 bits, HoPSMark-10b reaches 90.0% vs. 32.3% for CRAW.</div>
-      </div>
-      <div class="kpi-card teal">
-        <div class="kpi-value">98.9%</div>
-        <div class="kpi-label">Add.-3 Post-Freeze Codec FMA</div>
-        <div class="kpi-detail">TiCodec 97.5%, FACodec 99.3%, and AudioDec 100.0%. Highest FMA across all 12 neural codecs.</div>
-      </div>
-      <div class="kpi-card amber">
-        <div class="kpi-value">4.43 / 4.63</div>
-        <div class="kpi-label">PESQ-WB &amp; Blind SMOS</div>
-        <div class="kpi-detail">Original host SMOS is 4.73 ± 0.16. Only 0.04% of residual energy falls in pauses below −35 dB.</div>
-      </div>
-      <div class="kpi-card slate">
-        <div class="kpi-value">1.74 ms</div>
-        <div class="kpi-label">Codec-Free Blind Extraction</div>
-        <div class="kpi-detail">Per 4 s clip on Tesla V100 (RTF 0.00044, 219.3 MiB GPU memory) with soft eBCH decoding.</div>
-      </div>
-    </div>
-  </section>
-
   <main class="page-main">
 
     <!-- ===================================================================
-         SECTION 1: OVERVIEW & MOTIVATION
+         SECTION 1: ABSTRACT
          =================================================================== -->
-    <section id="overview" class="section">
+    <section id="abstract" class="section">
       <div class="section-header">
         <div>
-          <span class="section-kicker">01 · Motivation &amp; Overview</span>
-          <h2>Abstract and Core Design</h2>
+          <span class="section-kicker">01 · Abstract</span>
+          <h2>Abstract</h2>
         </div>
       </div>
 
       <p class="lead-p">
         Although existing speech watermarks already withstand conventional signal processing, recovering complete multi-bit messages after neural speech coding remains difficult. Neural codecs reconstruct speech from compact discrete tokens that preserve spoken content while weakening the acoustic cues that distinguish one message from another. We propose <strong>Host-Preserving Subspace Modulation for Speech Watermarking (HoPSMark)</strong>, which separates watermark construction in latent space from embedding in the original speech.
       </p>
-      <p class="lead-p">
-        In the latent space of a frozen reference codec, HoPSMark jointly learns a blind extractor and a low-rank orthonormal basis shared across utterances, while frame coefficients depend on both the original speech and the message. To isolate modulation changes from the baseline reconstruction error of the reference codec, paired differential spectral embedding compares reconstructions with and without modulation, bounds the resulting magnitude difference using the original magnitude spectrum, and synthesizes watermarked speech using the original phase. On Stratified-LS200 at 16 bits, HoPSMark achieved <strong>86.9%</strong> mean full-message accuracy (FMA) across six neural codecs excluded from training, compared with 30.8% for the best baseline, and achieved the highest FMA on each of the 12 neural codecs at both 16-bit and 10-bit payloads.
+      <p class="lead-p" style="margin-bottom: 0;">
+        In the latent space of a reference codec, HoPSMark jointly learns a blind extractor and a low-rank orthonormal basis shared across utterances, while the original speech and the message determine the modulation coefficients at each frame. To isolate modulation changes from the baseline reconstruction error of the reference codec, paired differential spectral embedding compares reconstructions with and without modulation, bounds the resulting magnitude difference using the original magnitude spectrum, adds the bounded difference to that spectrum, and retains the original phase. At 16 bits, HoPSMark achieved <strong>86.9%</strong> mean full-message accuracy (FMA) across six neural codecs excluded from training, compared with 30.8% for the best baseline, and achieved the highest FMA on each of the 12 neural codecs at both 16-bit and 10-bit payloads while keeping subjective similarity ratings close to the original speech.
       </p>
-
-      <div class="pillars-grid">
-        <div class="pillar step-1">
-          <span class="pillar-step">Step 1 · Latent Space</span>
-          <h4>Low-Rank Latent Subspace Modulation</h4>
-          <p>Restricts perturbations to a 32-D orthonormal basis U<sub>r</sub> shared across utterances via reduced QR decomposition, concentrating perturbation energy along directions optimized jointly for message recovery after coding.</p>
-        </div>
-        <div class="pillar step-2">
-          <span class="pillar-step">Step 2 · Spectral Synthesis</span>
-          <h4>Paired Differential Spectral Embedding</h4>
-          <p>Decodes Z and Z + ΔZ through the same frozen decoder to form ΔA = A<sub>m</sub> − A<sub>0</sub>, canceling baseline codec reconstruction error before envelope-bounded limiting and inverse STFT synthesis with the original phase Φ<sub>x</sub>.</p>
-        </div>
-        <div class="pillar step-3">
-          <span class="pillar-step">Step 3 · Blind Receiver</span>
-          <h4>Codec-Free Blind Extraction</h4>
-          <p>Operates solely on received speech via standardized log-Mel spectrograms, a 2D-CNN and residual TCN backbone with three parallel readout heads, and soft eBCH codeword correlation in under 2 ms.</p>
-        </div>
-      </div>
-
-      <figure class="figure-card">
-        <img class="zoomable" src="assets/figures/fig1_overview.png"
-             alt="Motivation and overview of HoPSMark"
-             data-caption="Figure 1: Motivation and overview of HoPSMark. (a) Neural coding weakens cues distinguishing messages. (b) Modulation in a full latent space versus a learned low-rank subspace. (c) Unmodulated reference codec reconstruction errors. (d) Paired differential spectral embedding retaining the original phase. (e) End-to-end embedding, transmission, and blind extraction.">
-        <figcaption class="figure-caption">
-          <span><strong>Figure 1.</strong> Motivation and three-step overview of HoPSMark: (a) message recovery breakdown under neural coding, (b) learned low-rank modulation subspace, (c) unmodulated codec reconstruction errors, (d) paired differential spectral embedding with original phase retention, and (e) end-to-end workflow.</span>
-          <span class="zoom-hint">Click to zoom</span>
-        </figcaption>
-      </figure>
     </section>
 
     <!-- ===================================================================
          SECTION 2: ARCHITECTURE
          =================================================================== -->
-    <section id="method" class="section">
+    <section id="architecture" class="section">
       <div class="section-header">
         <div>
           <span class="section-kicker">02 · Framework</span>
@@ -158,506 +100,105 @@
       </div>
 
       <p class="lead-p">
-        HoPSMark uses a frozen 24 kHz EnCodec autoencoder solely during embedding to supply continuous latent features (128 channels across 300 frames for a 4 s clip) and paired spectral reconstructions. A 3.43M-parameter modulator and blind extractor pair is trained end-to-end across undistorted speech, an EnCodec RVQ branch, and black-box neural and conventional codecs bridged through a log-Mel straight-through estimator. At deployment, the blind receiver requires neither the original speech nor any reference codec.
+        During embedding, a frozen 24 kHz EnCodec autoencoder supplies continuous latent features Z and paired spectral reconstructions without replacing the original waveform. A subspace modulator predicts frame coefficients inside a shared orthonormal basis U<sub>r</sub> of dimension 32 for eBCH codewords. Paired differential spectral embedding then subtracts the unmodulated magnitude A<sub>0</sub> from the modulated magnitude A<sub>m</sub>, bounds the difference using the original spectral envelope A<sub>x</sub>, adds the bounded difference to A<sub>x</sub>, and reconstructs the watermarked speech with the original phase Φ<sub>x</sub>. At the receiver, a blind extractor recovers the message directly from standardized log-Mel spectrograms without knowing the transmission codec.
       </p>
 
       <figure class="figure-card">
         <img class="zoomable" src="assets/figures/fig2_architecture.png"
-             alt="Detailed architecture of HoPSMark"
-             data-caption="Figure 2: Architecture of HoPSMark showing the subspace modulator, paired differential spectral embedding around frozen EnCodec decoder D0, transmission channel simulation, and codec-free blind message extractor.">
+             alt="Architecture of HoPSMark"
+             data-caption="Architecture of HoPSMark. Top: low-rank latent subspace modulation and paired differential spectral embedding around frozen decoder D0. Bottom: transmission channels and blind extraction with soft eBCH decoding without a reference codec.">
         <figcaption class="figure-caption">
-          <span><strong>Figure 2.</strong> Detailed architecture of HoPSMark. Top: low-rank latent subspace modulation with reduced QR orthogonalization and paired differential spectral embedding around frozen decoder D<sub>0</sub>. Bottom: transmission channels and codec-free blind extraction with three parallel readout heads and soft eBCH decoding.</span>
+          <span><strong>Framework overview.</strong> Top: low-rank latent subspace modulation with reduced QR orthogonalization and paired differential spectral embedding. Bottom: transmission channel and blind message extraction.</span>
           <span class="zoom-hint">Click to zoom</span>
         </figcaption>
       </figure>
     </section>
 
     <!-- ===================================================================
-         SECTION 3: INTERACTIVE AUDIO DEMONSTRATIONS
+         SECTION 3: TABLE 1 AUDIO DEMO & SPECTROGRAM VISUALIZATION
          =================================================================== -->
-    <section id="demos" class="section">
+    <section id="audio-demo" class="section">
       <div class="section-header">
         <div>
-          <span class="section-kicker">03 · Listenable Samples &amp; Spectrograms</span>
-          <h2>Interactive Audio Demonstrations</h2>
+          <span class="section-kicker">03 · Audio Demo &amp; Spectrogram Visualization</span>
+          <h2>Multi-Speaker Results Across Table 1 Channels and Attacks</h2>
         </div>
       </div>
 
       <div class="listening-banner">
         <div class="listening-banner-icon" aria-hidden="true">&#127911;</div>
         <div>
-          <strong>Listening recommendation:</strong> Use wired headphones to judge subtle spectral artifacts and silence-pause cleanliness. All samples are lossless 16 kHz mono WAV clips (4.0 s). Starting any clip automatically pauses other active players, and clicking any spectrogram opens a full-resolution view.
+          <strong>Table 1 evaluation across 26 channel conditions, 3 LibriSpeech speakers, and 9 watermarking systems.</strong> Select a group, channel, and speaker below to play the audio after channel processing, zoom into paired Log-Mel and residual spectrograms, and inspect the decoded message bits from each blind extractor alongside benchmark FMA on Stratified-LS200. Red digits highlight bit errors, clean clips are served as lossless 16 kHz WAV, and all decoded bits, PESQ-WB scores, and spectrograms were computed on the exact uncompressed waveforms after each channel.
         </div>
       </div>
 
-      <!-- Demo Suite Selector Tabs -->
-      <div id="demo-suite-tabs" class="suite-tab-bar" role="tablist">
-        <button type="button" class="suite-tab active" data-tab-group="audio-suites" data-tab-target="suite-main">
-          Suite A · Multi-System Fidelity (5 × 10)
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="audio-suites" data-tab-target="suite-synthesis">
-          Suite B · Synthesis Pathway Ablation
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="audio-suites" data-tab-target="suite-subspace">
-          Suite C · Subspace &amp; DirectWav Controls
-        </button>
+      <!-- Level 1: Table 1 Group Tabs -->
+      <div id="group-tabs" class="group-tab-bar" role="tablist" aria-label="Table 1 channel groups"></div>
+
+      <!-- Level 2: Channel Pills + Speaker Pills + Quick A/B Host -->
+      <div class="workbench-controls">
+        <div id="channel-pills" class="pill-group" aria-label="Select channel or attack"></div>
+        <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+          <div id="speaker-pills" class="pill-group" aria-label="Select speaker"></div>
+          <button id="play-host-btn" type="button" class="quick-host-btn">&#9654; Play Host (A/B)</button>
+        </div>
       </div>
 
-      <!-- SUITE A: Main Multi-System Showcase -->
-      <div id="suite-main" class="suite-panel active" data-panel-group="audio-suites">
-        <p class="lead-p">
-          Direct listening comparison of the 50 stimuli from our blind SMOS listening test (five LibriSpeech <code>test-clean</code> speakers across nine watermarking systems and the original speech reference, loudness-normalized to −23 dBFS with identical gain across variants). Alongside each audio player and paired Log-Mel / residual spectrogram, we display the per-clip PESQ-WB and SNR together with each system's Stratified-LS200 Eval-6 FMA and blind SMOS so listeners can inspect fidelity and unseen-codec survival side by side.
-        </p>
+      <!-- Active Channel Specification & Ground-Truth Payload Strip -->
+      <div id="channel-info-bar" class="channel-info-bar"></div>
 
-        <div class="control-bar">
-          <div id="suite1-speakers" class="pill-group" aria-label="Select speaker"></div>
-          <button id="suite1-play-host" type="button" class="quick-host-btn">&#9654; Quick A/B: Play Original Host</button>
-        </div>
+      <!-- Interactive Comparison Table -->
+      <div class="demo-table-wrap">
+        <table class="demo-table">
+          <thead>
+            <tr>
+              <th>System &amp; Payload</th>
+              <th>Audio Sample</th>
+              <th id="spec-col-head">Log-Mel &amp; |Residual|</th>
+              <th>Decoded Bits (Blind Extractor)</th>
+              <th>Clip PESQ-WB</th>
+              <th>LS200 FMA</th>
+            </tr>
+          </thead>
+          <tbody id="demo-tbody"></tbody>
+        </table>
+      </div>
 
-        <div class="demo-table-wrap">
-          <table class="demo-table">
-            <thead>
-              <tr>
-                <th>System &amp; Payload</th>
-                <th>Audio (16 kHz WAV)</th>
-                <th>Log-Mel &amp; |Diff vs. Host|</th>
-                <th>Clip PESQ/SNR</th>
-                <th>Eval-6 FMA</th>
-                <th>Blind SMOS</th>
-              </tr>
-            </thead>
-            <tbody id="suite1-tbody"></tbody>
-          </table>
-        </div>
-
-        <h3>Spectral Footprint Across Speech and Silent Pauses</h3>
-        <p class="lead-p">
-          Several baselines spread residual energy across silent pauses, where codec or embedding artifacts become audible. Because HoPSMark weights each frame by speech energy and caps local spectral changes by the host envelope, frames more than 35 dB below peak clip RMS account for only <strong>0.04%</strong> of total residual energy on Stratified-LS200.
-        </p>
+      <!-- Contextual Paper Figure: Spectrogram comparison (shown under Clean) -->
+      <div id="fig-clean-wrap" class="context-fig-wrap hidden">
         <figure class="figure-card">
           <img class="zoomable" src="assets/figures/fig_spectrogram_v6.png"
                alt="Log-Mel spectrograms and absolute differences from the original spectrogram across baselines and HoPSMark"
-               data-caption="Figure 4 (from paper): Log-Mel spectrograms (top) and absolute differences from the original spectrogram (bottom) for the first 2.2 s of a LibriSpeech test-clean utterance.">
+               data-caption="Log-Mel spectrograms (top) and absolute differences from the original spectrogram (bottom) for the first 2.2 s of a LibriSpeech test-clean utterance. Frames more than 35 dB below peak clip RMS account for only 0.04% of residual energy for HoPSMark.">
           <figcaption class="figure-caption">
-            <span><strong>Figure 4 (Paper).</strong> Log-Mel spectrograms (top) and absolute differences from the original spectrogram (bottom) for the first 2.2 s of a LibriSpeech <code>test-clean</code> utterance. HoPSMark preserves sharp speech formants and dark silent pauses while maintaining PESQ-WB 4.50 on this clip.</span>
+            <span><strong>Spectral footprint across speech and silent pauses.</strong> HoPSMark confines magnitude changes to active speech frames, with 0.04% of residual energy falling in pauses more than 35 dB below peak clip RMS.</span>
             <span class="zoom-hint">Click to zoom</span>
           </figcaption>
         </figure>
       </div>
 
-      <!-- SUITE B: Synthesis Pathway Ablation -->
-      <div id="suite-synthesis" class="suite-panel" data-panel-group="audio-suites">
-        <p class="lead-p">
-          Why decouple latent modulation from waveform decoding? Listen across five progressive synthesis pathways on the exact same utterance. Even <strong>without any watermark</strong>, passing clean speech through the unmodulated reference codec D<sub>0</sub>(Z) degrades PESQ-WB from 4.64 to 3.66–4.19. Decoding modulated latents directly through D<sub>0</sub>(Z + ΔZ) or adding a raw time-domain waveform residual drops PESQ-WB to 2.07–2.52 with audible distortion. Paired differential spectral embedding cancels the baseline reconstruction error and restores PESQ-WB to 4.42–4.47.
-        </p>
-
-        <div class="control-bar">
-          <div id="suite2-utterances" class="pill-group" aria-label="Select utterance"></div>
-          <button id="suite2-play-host" type="button" class="quick-host-btn">&#9654; Quick A/B: Play Original Host</button>
-        </div>
-
-        <div class="demo-table-wrap">
-          <table class="demo-table">
-            <thead>
-              <tr>
-                <th>Synthesis Pathway</th>
-                <th>Audio Sample (16 kHz WAV)</th>
-                <th>Log-Mel &amp; |Diff vs. Host| Spectrogram</th>
-                <th>Clip PESQ-WB</th>
-                <th>Clip STOI</th>
-              </tr>
-            </thead>
-            <tbody id="suite2-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- SUITE C: Subspace & EnCodec-Free Control -->
-      <div id="suite-subspace" class="suite-panel" data-panel-group="audio-suites">
-        <p class="lead-p">
-          Controlled listening comparison isolating the role of the reference codec latent space and learned basis. <strong>DirectWav</strong> removes the reference codec and modulates the STFT magnitude directly under identical eBCH coding, spectral bounding, and blind extraction; even at comparable or higher SNR, its unguided perturbations introduce audible spectral coloration (mean PESQ-WB 3.23 at 17.5 dB vs. 4.38 for HoPSMark). <strong>PCA-32</strong> fixes the 32 directions to clean-speech principal components (Eval-6 FMA 83.5%, PESQ-WB 4.30), while <strong>HoPSMark (Learned-32)</strong> jointly optimizes the basis for recovery and fidelity (Eval-6 FMA 86.9%, PESQ-WB 4.43).
-        </p>
-
-        <div class="control-bar">
-          <div id="suite3-speakers" class="pill-group" aria-label="Select control speaker"></div>
-          <button id="suite3-play-host" type="button" class="quick-host-btn">&#9654; Quick A/B: Play Original Host</button>
-        </div>
-
-        <div class="demo-table-wrap">
-          <table class="demo-table">
-            <thead>
-              <tr>
-                <th>Model Variant</th>
-                <th>Audio Sample (16 kHz WAV)</th>
-                <th>Log-Mel &amp; |Diff vs. Host| Spectrogram</th>
-                <th>Clip PESQ / SNR</th>
-                <th>Eval-6 FMA (LS200)</th>
-              </tr>
-            </thead>
-            <tbody id="suite3-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 4: QUANTITATIVE RESULTS
-         =================================================================== -->
-    <section id="results" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">04 · Benchmark Evaluation</span>
-          <h2>Cross-Codec Recovery, Fidelity, and Generalization</h2>
-        </div>
-      </div>
-
-      <p class="lead-p">
-        We partitioned 12 neural speech codecs spanning 6.4 kbps down to 0.8 kbps into three disjoint groups: <strong>Train-3</strong> (EnCodec, Mimi, BigCodec), <strong>Eval-6</strong> (DAC, SpeechTokenizer, HiFi-Codec, SNAC, WavTokenizer, XCodec2), and post-freeze <strong>Add.-3</strong> (TiCodec, FACodec, AudioDec). Neither Eval-6 nor Add.-3 entered training or checkpoint selection. HoPSMark attained the highest FMA on every single neural codec at both 16-bit and 10-bit payloads, recovering <strong>88.3%</strong> of 16-bit messages on 0.8 kbps XCodec2 where all external 16-bit baselines remained at or below 2.5%.
-      </p>
-
-      <figure class="figure-card">
-        <img class="zoomable" src="assets/figures/fig_per_codec_pmr_specom.png"
-             alt="Per-codec full-message accuracy heatmap across 12 neural codecs"
-             data-caption="Figure 3 (from paper): Per-codec FMA (%) on Stratified-LS200 across all 12 neural codecs grouped into Train-3, Eval-6, and Add.-3.">
-        <figcaption class="figure-caption">
-          <span><strong>Figure 3 (Paper).</strong> Per-codec FMA (%) on Stratified-LS200 across all 12 neural speech codecs (n = 200 clips; three-run average for HoPSMark). Bit rates are shown in kbps.</span>
-          <span class="zoom-hint">Click to zoom</span>
-        </figcaption>
-      </figure>
-
-      <!-- Tabbed Result Tables -->
-      <div id="results-table-tabs" class="suite-tab-bar" role="tablist">
-        <button type="button" class="suite-tab active" data-tab-group="res-tables" data-tab-target="rtab-main">
-          Table 2 · Codecs &amp; DSP
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="res-tables" data-tab-target="rtab-quality">
-          Table 3 · Quality &amp; SMOS
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="res-tables" data-tab-target="rtab-corpus">
-          Table 4 · VCTK &amp; EARS
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="res-tables" data-tab-target="rtab-eff">
-          Table 7 · Runtime &amp; Memory
-        </button>
-      </div>
-
-      <!-- Table 2 -->
-      <div id="rtab-main" class="suite-panel active" data-panel-group="res-tables">
-        <div class="data-table-wrap">
-          <table class="data-table compact-table">
-            <thead>
-              <tr>
-                <th rowspan="2">Method</th>
-                <th rowspan="2">Bits</th>
-                <th rowspan="2">Clean</th>
-                <th colspan="3" style="text-align:center;">Neural Codecs</th>
-                <th colspan="6" style="text-align:center;">Signal Processing (DSP-11)</th>
-                <th colspan="5" style="text-align:center;">Conventional Codecs</th>
-                <th rowspan="2">Casc.-4</th>
-              </tr>
-              <tr class="subhead">
-                <th class="col-train">Train-3</th>
-                <th class="col-eval">Eval-6</th>
-                <th class="col-add">Add.-3</th>
-                <th>HPF</th>
-                <th>LPF</th>
-                <th>Resamp.</th>
-                <th>AWGN</th>
-                <th>Gain</th>
-                <th>Avg.</th>
-                <th>MP3</th>
-                <th>AAC</th>
-                <th>Opus</th>
-                <th>Speex</th>
-                <th>Avg.</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>WavMark</td><td>16</td><td><strong>100.0</strong></td><td>0.0</td><td>0.0</td><td>0.0</td><td><strong>100.0</strong></td><td>67.3</td><td>99.8</td><td>2.0</td><td><strong>100.0</strong></td><td>76.2</td><td><strong>100.0</strong></td><td>95.5</td><td>63.5</td><td>77.5</td><td>84.1</td><td>23.5</td></tr>
-              <tr><td>SilentCipher</td><td>16</td><td>93.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>92.2</td><td>94.3</td><td>92.8</td><td>0.0</td><td>93.0</td><td>76.0</td><td>75.5</td><td>24.5</td><td>1.0</td><td>2.0</td><td>25.8</td><td>5.1</td></tr>
-              <tr><td>AudioSeal</td><td>16</td><td><strong>100.0</strong></td><td>0.0</td><td>15.4</td><td>0.0</td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td>46.8</td><td><strong>100.0</strong></td><td>90.3</td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td>99.5</td><td>91.0</td><td>97.6</td><td>73.1</td></tr>
-              <tr class="sep-row"><td>DeltaMark</td><td>16</td><td><strong>100.0</strong></td><td>16.2</td><td>15.8</td><td>2.3</td><td><strong>100.0</strong></td><td>43.5</td><td>94.3</td><td>39.0</td><td>99.0</td><td>77.4</td><td><strong>100.0</strong></td><td>99.5</td><td>98.0</td><td>95.5</td><td>98.3</td><td>51.6</td></tr>
-              <tr><td>NeuMark</td><td>16</td><td>99.5</td><td>24.2</td><td>24.2</td><td>37.2</td><td>93.5</td><td>0.0</td><td>51.5</td><td>14.8</td><td>99.0</td><td>55.5</td><td>97.0</td><td>95.5</td><td>90.0</td><td>89.5</td><td>93.0</td><td>24.4</td></tr>
-              <tr><td>AlignMark</td><td>16</td><td>96.0</td><td>43.2</td><td>30.8</td><td>52.0</td><td>89.0</td><td>62.5</td><td>91.0</td><td><strong>95.3</strong></td><td>94.0</td><td>86.6</td><td>98.0</td><td>95.5</td><td>96.0</td><td>87.5</td><td>94.3</td><td>65.4</td></tr>
-              <tr class="hl-row"><td>HoPSMark (Ours)</td><td>16</td><td>99.8</td><td>96.1</td><td>86.9</td><td>98.9</td><td>99.8</td><td>98.8</td><td>99.8</td><td>91.7</td><td>99.8</td><td>98.1</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>96.1</td></tr>
-              <tr class="sep-row"><td>CRAW</td><td>10</td><td>99.5</td><td>43.7</td><td>32.3</td><td>53.0</td><td>99.5</td><td>99.5</td><td>99.5</td><td><strong>100.0</strong></td><td>99.5</td><td><strong>99.6</strong></td><td>99.5</td><td>99.5</td><td>99.5</td><td>99.5</td><td>99.5</td><td>94.4</td></tr>
-              <tr class="hl-row-teal"><td>HoPSMark-10b (Ours)</td><td>10</td><td>100.0</td><td>98.4</td><td>90.0</td><td>98.3</td><td>100.0</td><td>100.0</td><td>100.0</td><td>97.7</td><td>100.0</td><td>99.6</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>98.9</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">FMA (%) on Stratified-LS200 (n = 200 clips). DSP-11 and Casc.-4 were excluded from training for HoPSMark. Bold denotes the highest FMA within each payload group.</p>
-      </div>
-
-      <!-- Table 3 -->
-      <div id="rtab-quality" class="suite-panel" data-panel-group="res-tables">
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>Bits</th>
-                <th>PESQ-WB ↑</th>
-                <th>STOI ↑</th>
-                <th>SNR (dB) ↑</th>
-                <th>LSD (dB) ↓</th>
-                <th>Blind SMOS ↑</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Original Speech Control</td><td>--</td><td>4.64</td><td>1.0000</td><td>--</td><td>0.00</td><td>4.73 ± 0.16</td></tr>
-              <tr class="sep-row"><td>WavMark</td><td>16</td><td>4.15</td><td>0.9945</td><td>36.76</td><td>6.62</td><td>4.56 ± 0.20</td></tr>
-              <tr><td>SilentCipher</td><td>16</td><td><strong>4.58</strong></td><td><strong>0.9989</strong></td><td><strong>49.61</strong></td><td><strong>1.64</strong></td><td><strong>4.70 ± 0.15</strong></td></tr>
-              <tr><td>AudioSeal</td><td>16</td><td>4.42</td><td>0.9978</td><td>27.32</td><td>3.97</td><td>4.65 ± 0.25</td></tr>
-              <tr class="sep-row"><td>DeltaMark</td><td>16</td><td>3.22</td><td>0.9630</td><td>9.11</td><td>13.14</td><td>3.33 ± 0.52</td></tr>
-              <tr><td>NeuMark</td><td>16</td><td>2.49</td><td>0.9169</td><td>3.65</td><td>9.95</td><td>4.59 ± 0.22</td></tr>
-              <tr><td>AlignMark</td><td>16</td><td>2.91</td><td>0.9458</td><td>12.25</td><td>3.34</td><td>4.58 ± 0.22</td></tr>
-              <tr class="hl-row"><td>HoPSMark (Ours)</td><td>16</td><td>4.43</td><td>0.9751</td><td>17.18</td><td>3.73</td><td>4.63 ± 0.16</td></tr>
-              <tr class="sep-row"><td>CRAW</td><td>10</td><td>3.81</td><td>0.9649</td><td>17.70</td><td>9.30</td><td>4.22 ± 0.26</td></tr>
-              <tr class="hl-row-teal"><td>HoPSMark-10b (Ours)</td><td>10</td><td>4.45</td><td>0.9777</td><td>17.88</td><td>3.70</td><td>4.65 ± 0.19</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Objective quality covers 200 clips on Stratified-LS200. Blind SMOS reports mean ± 95% t-interval across 15 QC-passed listeners rating five speakers per system (1 = severe degradation, 5 = imperceptible change).</p>
-      </div>
-
-      <!-- Table 4 -->
-      <div id="rtab-corpus" class="suite-panel" data-panel-group="res-tables">
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th rowspan="2">Method</th>
-                <th rowspan="2">Bits</th>
-                <th colspan="2" style="text-align:center;">VCTK (120 Clips, 19 Speakers)</th>
-                <th colspan="2" style="text-align:center;">EARS (120 Clips, 20 Speakers)</th>
-              </tr>
-              <tr class="subhead">
-                <th>Eval-6 FMA (%) ↑</th>
-                <th>PESQ-WB ↑</th>
-                <th>Eval-6 FMA (%) ↑</th>
-                <th>PESQ-WB ↑</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>WavMark</td><td>16</td><td>0.0</td><td>3.93</td><td>0.0</td><td>3.38</td></tr>
-              <tr><td>SilentCipher</td><td>16</td><td>0.1</td><td><strong>4.55</strong></td><td>0.0</td><td><strong>4.40</strong></td></tr>
-              <tr><td>AudioSeal</td><td>16</td><td>16.7</td><td>4.31</td><td>16.1</td><td>3.65</td></tr>
-              <tr class="sep-row"><td>DeltaMark</td><td>16</td><td>17.4</td><td>3.00</td><td>16.4</td><td>2.13</td></tr>
-              <tr><td>NeuMark</td><td>16</td><td>23.8</td><td>2.50</td><td>25.4</td><td>2.18</td></tr>
-              <tr><td>AlignMark</td><td>16</td><td>31.1</td><td>3.20</td><td>12.5</td><td>3.22</td></tr>
-              <tr class="hl-row"><td>HoPSMark (Ours)</td><td>16</td><td>93.2</td><td>4.41</td><td>80.0</td><td>4.11</td></tr>
-              <tr class="sep-row"><td>CRAW</td><td>10</td><td>29.0</td><td>3.68</td><td>39.4</td><td>2.63</td></tr>
-              <tr class="hl-row-teal"><td>HoPSMark-10b (Ours)</td><td>10</td><td>92.4</td><td>4.44</td><td>87.5</td><td>4.12</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Zero-shot evaluation without retraining on multi-accent studio speech (VCTK) and expressive anechoic speech (EARS).</p>
-      </div>
-
-      <!-- Table 7 -->
-      <div id="rtab-eff" class="suite-panel" data-panel-group="res-tables">
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>Bits</th>
-                <th>Embed (ms) ↓</th>
-                <th>Extract (ms) ↓</th>
-                <th>Extract RTF ↓</th>
-                <th>Peak GPU Memory (MiB) ↓</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>WavMark</td><td>16</td><td>65.31</td><td>45.78</td><td>0.01144</td><td><strong>114.3</strong></td></tr>
-              <tr><td>SilentCipher</td><td>16</td><td><strong>8.44</strong></td><td>11.95</td><td>0.00299</td><td>150.4</td></tr>
-              <tr><td>AudioSeal</td><td>16</td><td>14.76</td><td>6.96</td><td>0.00174</td><td>133.7</td></tr>
-              <tr class="sep-row"><td>DeltaMark</td><td>16</td><td>20.53</td><td>6.52</td><td>0.00163</td><td>193.1</td></tr>
-              <tr><td>NeuMark</td><td>16</td><td>90.42</td><td>31.04</td><td>0.00776</td><td>758.7</td></tr>
-              <tr><td>AlignMark</td><td>16</td><td>76.37</td><td>44.42</td><td>0.01111</td><td>1243.8</td></tr>
-              <tr class="hl-row"><td>HoPSMark (Ours)</td><td>16</td><td>33.77</td><td>1.74</td><td>0.00044</td><td>219.3</td></tr>
-              <tr class="sep-row"><td>CRAW</td><td>10</td><td><strong>16.06</strong></td><td>11.45</td><td>0.00286</td><td>482.6</td></tr>
-              <tr class="hl-row-teal"><td>HoPSMark-10b (Ours)</td><td>10</td><td>34.35</td><td>1.66</td><td>0.00042</td><td>194.9</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Measured for a 4 s clip at 16 kHz on a Tesla V100, averaged across 20 runs after three warm-up runs. Blind extraction invokes no codec model.</p>
-      </div>
-
-      <h3>Matched-Strength Quality and Recovery Trade-Off</h3>
-      <figure class="figure-card">
-        <img class="zoomable" src="assets/figures/fig_quality_tradeoff_specom.png"
-             alt="Eval-6 FMA against waveform SNR and PESQ-WB across matched target SNRs"
-             data-caption="Figure 5 (from paper): Eval-6 FMA against (a) waveform SNR and (b) PESQ-WB across target SNRs from 15 to 24 dB. Open markers indicate default operating points.">
-        <figcaption class="figure-caption">
-          <span><strong>Figure 5 (Paper).</strong> Eval-6 FMA across matched waveform SNRs (15 to 24 dB) plotted against SNR (left) and PESQ-WB (right). HoPSMark outperforms all six 16-bit baselines across the entire sweep and stays above PESQ-WB 4.0 at every operating point.</span>
-          <span class="zoom-hint">Click to zoom</span>
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 5: MECHANISM ANALYSIS & ABLATIONS
-         =================================================================== -->
-    <section id="mechanism" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">05 · Controlled Studies</span>
-          <h2>Why Messages Survive Neural Coding</h2>
-        </div>
-      </div>
-
-      <div id="mechanism-tabs" class="suite-tab-bar" role="tablist">
-        <button type="button" class="suite-tab active" data-tab-group="mech-panels" data-tab-target="mech-sep">
-          A. Directional Alignment (ρ = 0.975)
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="mech-panels" data-tab-target="mech-ref">
-          B. Paired Reference &amp; Subspace Coupling
-        </button>
-        <button type="button" class="suite-tab" data-tab-group="mech-panels" data-tab-target="mech-ecc">
-          C. Component &amp; Channel Coding Ablations
-        </button>
-      </div>
-
-      <!-- Mechanism Panel A -->
-      <div id="mech-sep" class="suite-panel active" data-panel-group="mech-panels">
-        <div class="insight-box">
-          <strong>Key Finding 1:</strong> Neural coding amplifies the overall perturbation norm by nearly the same factor across all modulation spaces (R<sub>amp</sub> between 1.79 and 1.82), yet Eval-6 FMA spans from 14.9% (Fragile-32) to 82.1% (Learned-32). Recovery is governed by the directional alignment c<sub>sep</sub> between the pre-coding and post-coding difference of two messages (Spearman <strong>ρ = 0.975</strong>, p = 6.6 × 10<sup>−12</sup>), not raw perturbation energy.
-        </div>
-
+      <!-- Contextual Paper Figure: 12-Codec Heatmap (shown under Neural Codec tabs) -->
+      <div id="fig-neural-wrap" class="context-fig-wrap">
         <figure class="figure-card">
-          <img class="zoomable" src="assets/figures/fig_separability_specom.png"
-               alt="Eval-6 FMA versus message separation, perturbation norm ratio, and separation alignment"
-               data-caption="Figure 6 (from paper): Eval-6 FMA against (a) pre- and post-coding message separation, (b) perturbation norm ratio R_amp, and (c) directional alignment c_sep at matched 17.5 dB SNR.">
+          <img class="zoomable" src="assets/figures/fig_per_codec_pmr_specom.png"
+               alt="Per-codec full-message accuracy heatmap across all 12 neural speech codecs"
+               data-caption="Full-message accuracy (%) on Stratified-LS200 across all 12 neural speech codecs in Table 1, grouped into Train-3, Eval-6, and Add.-3. Bit rates are shown in kbps.">
           <figcaption class="figure-caption">
-            <span><strong>Figure 6 (Paper).</strong> Multi-message probe (four messages per speaker across 40 speakers at 17.5 dB SNR). Only the aligned component c<sub>sep</sub> predicts unseen-codec recovery across configurations and runs.</span>
+            <span><strong>Benchmark overview across all 12 neural speech codecs (Stratified-LS200, n = 200).</strong> HoPSMark attained the highest FMA on each of the 12 neural codecs at both 16-bit and 10-bit payloads.</span>
             <span class="zoom-hint">Click to zoom</span>
           </figcaption>
         </figure>
-
-        <figure class="figure-card" style="max-width: 680px; margin-left: auto; margin-right: auto;">
-          <img class="zoomable" src="assets/figures/fig_subspace_basis_specom.png"
-               alt="Comparison of modulation bases at default strength on Stratified-LS200"
-               data-caption="Figure 7 (from paper): Modulation spaces with paired reconstructions at default strength on Stratified-LS200.">
-          <figcaption class="figure-caption">
-            <span><strong>Figure 7 (Paper).</strong> Subspace comparison at default strength. Reducing dimension alone does not suffice: Energy-32, Random-32, and Fragile-32 fall below Full-128, whereas Learned-32 leads in both FMA (86.9%) and PESQ-WB (4.43).</span>
-            <span class="zoom-hint">Click to zoom</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- Mechanism Panel B -->
-      <div id="mech-ref" class="suite-panel" data-panel-group="mech-panels">
-        <div class="insight-box">
-          <strong>Key Finding 2:</strong> When the original spectrum A<sub>x</sub> is subtracted directly from A<sub>m</sub>, the baseline codec error A<sub>0</sub> − A<sub>x</sub> pushes the nonlinear tanh limiter toward saturation and compresses differences between messages. Replacing A<sub>x</sub> with the paired unmodulated reference A<sub>0</sub> yields a <strong>+25.4 percentage point</strong> gain at matched PESQ-WB (4.43) and enables Learned-32 to beat Full-128 at every matched SNR from 17.5 to 26 dB.
-        </div>
-
-        <div class="figure-two-col">
-          <figure class="figure-card" style="margin: 0;">
-            <img class="zoomable" src="assets/figures/fig_writeback_ablation_specom.png"
-                 alt="Paired reference A0 versus original reference Ax across matched PESQ-WB"
-                 data-caption="Figure 8 (from paper): Eval-6 FMA for Learned-32 at matched mean PESQ-WB using paired reference A0 versus original speech reference Ax.">
-            <figcaption class="figure-caption">
-              <span><strong>Figure 8 (Paper).</strong> Paired reference A<sub>0</sub> widens its advantage over A<sub>x</sub> as speech quality tightens from PESQ-WB 4.00 to 4.55.</span>
-              <span class="zoom-hint">Zoom</span>
-            </figcaption>
-          </figure>
-
-          <div>
-            <h3 style="margin-top: 0;">Subspace × Reference Coupling (Table 6B)</h3>
-            <p class="lead-p" style="font-size: 0.88rem;">
-              Mean Eval-6 FMA (%) across three training runs at matched pre-transmission SNRs. Removing baseline error via A<sub>0</sub> allows Learned-32 to devote its full 32-D capacity to cross-codec message transfer.
-            </p>
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Configuration</th>
-                    <th>17.5 dB</th>
-                    <th>19 dB</th>
-                    <th>20.5 dB</th>
-                    <th>22 dB</th>
-                    <th>24 dB</th>
-                    <th>26 dB</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="hl-row"><td>Learned-32, A<sub>0</sub></td><td>81.78</td><td>73.11</td><td>61.89</td><td>50.06</td><td>35.50</td><td>21.56</td></tr>
-                  <tr><td>Full-128, A<sub>0</sub></td><td>67.28</td><td>58.19</td><td>48.25</td><td>38.94</td><td>26.61</td><td>15.58</td></tr>
-                  <tr><td>Learned-32, A<sub>x</sub></td><td>60.25</td><td>50.61</td><td>41.03</td><td>32.03</td><td>21.08</td><td>11.56</td></tr>
-                  <tr><td>Full-128, A<sub>x</sub></td><td>79.47</td><td>69.08</td><td>57.72</td><td>44.72</td><td>28.81</td><td>15.67</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mechanism Panel C -->
-      <div id="mech-ecc" class="suite-panel" data-panel-group="mech-panels">
-        <div class="figure-two-col">
-          <div>
-            <h3 style="margin-top: 0;">Component Ablation (Table 6A)</h3>
-            <p class="lead-p" style="font-size: 0.88rem;">
-              Each component plays a distinct role: dropping the learned basis causes the largest Eval-6 FMA loss, whereas dropping the original phase causes the largest drop in PESQ-WB and SNR.
-            </p>
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Configuration</th>
-                    <th>PESQ-WB ↑</th>
-                    <th>SNR (dB) ↑</th>
-                    <th>Eval-6 FMA (%) ↑</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="hl-row"><td>HoPSMark (Full)</td><td>4.43</td><td>17.18</td><td>86.9</td></tr>
-                  <tr><td>w/o Low-rank subspace</td><td>4.41</td><td>16.87</td><td>73.3</td></tr>
-                  <tr><td>w/o Learned basis</td><td>4.09</td><td>15.41</td><td>70.1</td></tr>
-                  <tr><td>w/o Paired reference</td><td>4.21</td><td>15.18</td><td>74.9</td></tr>
-                  <tr><td>w/o Original phase</td><td>3.89</td><td>9.73</td><td>78.2</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div>
-            <h3 style="margin-top: 0;">Channel Coding Ablation (Table 5)</h3>
-            <p class="lead-p" style="font-size: 0.88rem;">
-              Even without error correction, uncoded 16-bit HoPSMark reaches 28.5% Eval-6 FMA at 4.49 PESQ-WB. Pairing latent modulation with soft eBCH(64,16) lifts complete recovery to 86.9%.
-            </p>
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Code (16 info bits)</th>
-                    <th>PESQ-WB ↑</th>
-                    <th>SNR (dB) ↑</th>
-                    <th>Eval-6 FMA (%) ↑</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Uncoded (16 symbols)</td><td><strong>4.49</strong></td><td><strong>19.14</strong></td><td>28.5</td></tr>
-                  <tr><td>Hadamard (64 symbols)</td><td>4.45</td><td>17.59</td><td>46.8</td></tr>
-                  <tr><td>Repetition (64 symbols)</td><td>4.46</td><td>18.43</td><td>53.0</td></tr>
-                  <tr class="hl-row"><td>eBCH (64 symbols)</td><td>4.43</td><td>17.18</td><td>86.9</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         SECTION 6: CITATION & REFERENCES
+         SECTION 4: REFERENCES & CITATION
          =================================================================== -->
     <section id="citation" class="section">
       <div class="section-header">
         <div>
-          <span class="section-kicker">06 · Citation &amp; References</span>
-          <h2>BibTeX and Compared Systems</h2>
+          <span class="section-kicker">04 · Citation &amp; References</span>
+          <h2>Citation and Compared Systems</h2>
         </div>
       </div>
 
@@ -672,14 +213,14 @@
 }</code></pre>
       </div>
 
-      <h3>Compared Baselines and Datasets</h3>
+      <h3>Compared Baselines and Dataset</h3>
       <ol class="ref-list">
         <li>G. Chen et al., "WavMark: Watermarking for Audio Generation," arXiv:2308.12770, 2023.</li>
         <li>M. K. Singh et al., "SilentCipher: Deep Audio Watermarking," Proc. Interspeech, 2024.</li>
         <li>R. San Roman et al., "Proactive Detection of Voice Cloning with Localized Watermarking (AudioSeal)," Proc. ICML, 2024.</li>
         <li>L. Brulec, S. Karawade, and L. Kinzinger, "Latent Audio Watermarking for Robustness to Neural Codec Resynthesis (DeltaMark)," arXiv:2609.25830, 2026.</li>
-        <li>A. Wu, W.-C. Huang, and T. Toda, "NeuMark: Neural Codec Resynthesis-Robust Audio Watermarking in the Codec Latent Space," Proc. APSIPA ASC, 2026.</li>
-        <li>H. Li et al., "Feature-Aligned Speech Watermarking for Robustness to Reconstruction Distortions (AlignMark)," arXiv:2606.11828, 2026.</li>
+        <li>A. Wu, W.-C. Huang, and T. Toda, "NeuMark: Neural Codec Resynthesis-Robust Audio Watermarking in the Codec Latent Space," arXiv:2609.25719, 2026.</li>
+        <li>H. Li et al., "Feature-Aligned Speech Watermarking for Robustness to Reconstruction Distortions (AlignMark)," Proc. ICME, 2026.</li>
         <li>D. Chernin and E. Fetaya, "CRAW: Codec Robust Audio Watermarking," arXiv:2609.03107, 2026.</li>
         <li>V. Panayotov et al., "LibriSpeech: An ASR corpus based on public domain audio books," Proc. ICASSP, 2015 (CC BY 4.0).</li>
       </ol>
@@ -688,8 +229,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>HoPSMark Project Showcase · Hosted via GitHub Pages</span>
-    <span>Audio excerpts derived from LibriSpeech (CC BY 4.0) for non-commercial research demonstration.</span>
+    <span>HoPSMark Audio &amp; Spectrogram Demo · Hosted via GitHub Pages</span>
+    <span>Speech excerpts derived from LibriSpeech (CC BY 4.0) for non-commercial research demonstration.</span>
   </footer>
 
   <!-- Full-Resolution Image Lightbox -->
@@ -703,7 +244,7 @@
     </div>
   </div>
 
-  <script src="assets/demo_data.js"></script>
+  <script src="assets/table1_demo_data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
